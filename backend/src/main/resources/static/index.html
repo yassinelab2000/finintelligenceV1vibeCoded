@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#101b22" />
+    <title>FinIntelligence — Financial workspace</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/ui-polish.css" />
+  </head>
+  <body>
+    <aside class="sidebar">
+      <a class="brand" href="/" aria-label="FinIntelligence home"
+        ><span class="brand-mark">F</span
+        ><span>fin<span class="brand-light">intelligence</span></span></a
+      >
+      <div class="nav-caption" data-i18n="workspaceCaption">WORKSPACE</div>
+      <a
+        class="nav-link active"
+        href="#overview"
+        data-nav-target="overview"
+        aria-current="page"
+        ><span class="nav-icon">▦</span><span data-i18n="overview">Overview</span></a
+      >
+      <a class="nav-link" href="#recent" data-nav-target="recent"
+        ><span class="nav-icon">◷</span><span data-i18n="recentAnalyses">Recent analyses</span></a
+      >
+      <div class="sidebar-bottom">
+        <span class="status-dot"></span> <span data-i18n="localWorkspace">Local workspace</span><br /><small
+          data-i18n="privateDesign">Private by design</small
+        >
+      </div>
+    </aside>
+    <main class="main" id="overview">
+      <header class="topbar">
+        <div class="breadcrumb"><span data-i18n="workspace">Workspace</span> <span>/</span> <span data-i18n="overview">Overview</span></div>
+        <div class="user-chip">
+          <label class="language-switcher"><span data-i18n="language">Language</span><select id="language-select" aria-label="Language"><option value="en">English</option><option value="fr">Français</option></select></label>
+          <label class="theme-switcher"><span data-i18n="darkMode">Dark mode</span><input id="theme-toggle" type="checkbox" role="switch" aria-label="Dark mode"></label>
+          <span class="avatar">FI</span><span data-i18n="personalWorkspace">Personal workspace</span>
+        </div>
+      </header>
+      <section class="welcome">
+        <div>
+          <div class="eyebrow">
+            <span class="eyebrow-line"></span><span data-i18n="financialIntelligence">FINANCIAL INTELLIGENCE</span>
+          </div>
+          <h1 data-i18n="greeting">Good morning.</h1>
+          <p class="intro" data-i18n="intro">Your company filings, organized in one place.</p>
+        </div>
+        <div class="market-tag">
+          <span class="market-dot"></span> MOROCCO · MAD
+        </div>
+      </section>
+      <section class="summary-grid" aria-label="Workspace summary" data-i18n-aria="workspaceSummary">
+        <article class="summary-card">
+          <div class="summary-label"><span data-i18n="retainedAnalyses">RETAINED ANALYSES</span><span>↗</span></div>
+          <div class="summary-value" id="analysis-count">
+            —<small> / 5</small>
+          </div>
+          <div class="summary-note" data-i18n="recentCompleted">Most recent completed records</div>
+        </article>
+        <article class="summary-card">
+          <div class="summary-label"><span data-i18n="documents">DOCUMENTS</span><span>▤</span></div>
+          <div class="summary-value" id="document-count">—</div>
+          <div class="summary-note" data-i18n="availableWorkspace">Available in your workspace</div>
+        </article>
+        <article class="summary-card muted-card">
+          <div class="summary-label"><span data-i18n="analysisStatus">ANALYSIS STATUS</span><span>◉</span></div>
+          <div class="summary-value status-value"><i></i><span data-i18n="sourceExtraction">Source extraction</span></div>
+          <div class="summary-note" data-i18n="figuresLink">Key figures link back to the PDF</div>
+        </article>
+      </section>
+      <section class="content-grid">
+        <article class="panel upload-panel">
+          <div class="panel-heading">
+            <div>
+              <div class="section-kicker" data-i18n="newWork">NEW WORK</div>
+              <h2 data-i18n="uploadTitle">Upload a document</h2>
+            </div>
+            <span class="heading-icon">＋</span>
+          </div>
+          <p class="panel-copy" data-i18n="uploadCopy">
+            Add a company filing to your workspace. PDF documents up to 50 MB
+            are supported.
+          </p>
+          <form id="upload-form">
+            <label class="dropzone" for="pdf-file"
+              ><span class="upload-icon">↑</span
+              ><strong data-i18n="choosePdf">Choose a PDF to upload</strong
+              ><span data-i18n="dropFile">or drop a file here</span
+              ><small data-i18n="pdfMax">PDF · MAX 50 MB</small></label
+            >
+            <input
+              id="pdf-file"
+              type="file"
+              accept="application/pdf,.pdf"
+              hidden
+            />
+            <div class="file-name" id="file-name" aria-live="polite"></div>
+            <button class="primary-button" type="submit">
+              <span data-i18n="uploadButton">Upload document</span><span>→</span>
+            </button>
+            <p class="form-message" id="form-message" role="status"></p>
+          </form>
+        </article>
+        <article class="panel recent-panel" id="recent">
+          <div class="panel-heading">
+            <div>
+              <div class="section-kicker" data-i18n="yourWorkspace">YOUR WORKSPACE</div>
+              <h2 data-i18n="recentAnalyses">Recent analyses</h2>
+            </div>
+            <span class="retention-pill" data-i18n="latestFive">LATEST 5</span>
+          </div>
+          <div class="analysis-list" id="analysis-list">
+            <div class="loading-state" data-i18n="loadingWorkspace">Loading your workspace…</div>
+          </div>
+          <div class="panel-foot">
+            <span data-i18n="historyLocal">History is stored on this device</span
+            ><button id="refresh-button" class="text-button" type="button">
+              <span data-i18n="refresh">Refresh</span><span>↻</span>
+            </button>
+          </div>
+        </article>
+      </section>
+      <footer>
+        FININTELLIGENCE <span>·</span> <span data-i18n="footerLabel">LOCAL FINANCIAL WORKSPACE</span>
+        <span class="footer-right" data-i18n="mvpFoundation">MVP FOUNDATION</span>
+      </footer>
+    </main>
+    <dialog id="analysis-dialog">
+      <button class="dialog-close" id="dialog-close" aria-label="Close" data-i18n-aria="close">
+        ×
+      </button>
+      <div class="section-kicker" data-i18n="analysisRecord">ANALYSIS RECORD</div>
+      <h2 id="dialog-title"></h2>
+      <p id="dialog-meta" class="dialog-meta"></p>
+      <div class="detail-box">
+        <div class="section-kicker" data-i18n="currentStatus">CURRENT STATUS</div>
+        <p id="dialog-summary"></p>
+      </div>
+      <a class="document-link" id="document-link" target="_blank" rel="noopener"
+        ><span data-i18n="openSourcePdf">Open source PDF</span> <span>↗</span></a
+      >
+      <p class="dialog-note">The basic summary is generated locally from extracted figures and includes source references.</p>
+    </dialog>
+    <dialog id="upload-error-dialog" aria-labelledby="upload-error-title">
+      <button class="dialog-close" id="upload-error-close" aria-label="Close">×</button>
+      <div class="section-kicker" id="upload-error-kicker">UPLOAD STATUS</div>
+      <h2 id="upload-error-title">Upload problem</h2>
+      <p id="upload-error-message" class="dialog-meta"></p>
+      <div class="detail-box"><p id="upload-recovery-note"></p></div>
+      <button class="primary-button" id="upload-error-dismiss" type="button">Close</button>
+    </dialog>
+    <script src="/app.js?v=20261206-3" defer></script>
+  </body>
+</html>

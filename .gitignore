@@ -1,0 +1,21 @@
+# Maven and packaged builds
+backend/target/
+dist/
+packaging/.work/
+packaging/payload/
+
+# Local documents, databases, logs, and configuration
+backend/uploads/
+*.mv.db
+*.trace.db
+*.lock.db
+*.db
+*.log
+.env
+.env.*
+!.env.example
+
+# IDE and local tooling
+.m2/
+.idea/
+*.iml
